@@ -24,31 +24,60 @@
     <!-- ENCABEZADO Y NAVEGACIÓN -->
     <header>
 
-        <div>
-            <a href="productos.html" aria-label="La Michoacana, página principal">
-                La Michoacana
-            </a>
-        </div>
+        <!-- Logotipo -->
+<div class="logo">
+<a href="../index.html">
+<img src="../img/logo.png"
 
-        <nav aria-label="Navegación principal">
+                     alt="Logotipo de La Michoacana">
+</a>
+</div>
+ 
+      <!-- Buscador -->
+<div class="buscador">
+    <form action="productos.html" method="get" role="search">
+        <input
+            type="search"
+            id="buscar"
+            name="search"
+            placeholder="Buscar productos..."
+            required
+        >
+        <button type="submit">Buscar</button>
+    </form>
+</div>			
+ 
+  <!-- Menú de navegación -->
+<nav aria-label="Menú principal">
+ 
             <ul>
+ 
                 <li>
-                    <a href="productos.html">Productos</a>
-                </li>
-
+<a href="productos.html">Productos</a>
+ 
+                    <ul>
+<li><a href="productos.html">Paletas</a></li>
+<li><a href="productos.html">Helados</a></li>
+<li><a href="productos.html">Nieves</a></li>
+</ul>
+</li>
+ 
                 <li>
-                    <a href="promociones.html">Promociones</a>
-                </li>
-
+<a href="nosotros.html">Nosotros</a>
+</li>
+ 
                 <li>
-                    <a href="nosotros.html">Nosotros</a>
-                </li>
-
+<a href="sucursales.html">Sucursales</a>
+</li>
+ 
                 <li>
-                    <a href="contacto.html" aria-current="page">Contacto</a>
-                </li>
+<a href="contacto.html">Contacto</a>
+</li>
+ 
             </ul>
+ 
         </nav>
+ 
 
     </header>
 
