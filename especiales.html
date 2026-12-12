@@ -7,102 +7,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
  
     <title>Especialidades | La Michoacana</title>
-	  <link rel="stylesheet" href="file:///Macintosh HD/Users/brii/Downloads/css/estilos.css">
+	 <link rel="stylesheet" href="../css/estilos.css">
  
 </head>
  
 <body>
- 
- 
-    <!-- =================================
-
-
-         HEADER
-
-
-    ================================== -->
- 
     <header>
- 
+
         <!-- Logotipo -->
 <div class="logo">
- 
-            <a href="file:///Macintosh HD/Users/brii/Downloads/index.html">
-<img src="file:///Macintosh HD/Users/brii/Downloads/img/logo.png"
-
+<a href="../index.html">
+<img src="../img/logo.png"
 
                      alt="Logotipo de La Michoacana">
 </a>
+</div>
  
-        </div>
- 
- 
-        <!-- Buscador -->
+      <!-- Buscador -->
 <div class="buscador">
+    <form action="productos.html" method="get" role="search">
+        <input
+            type="search"
+            id="buscar"
+            name="search"
+            placeholder="Buscar productos..."
+            required
+        >
+        <button type="submit">Buscar</button>
+    </form>
+</div>			
  
-            <form action="file:///Macintosh HD/Users/brii/Downloads/productos/productos.html" method="get">
- 
-                <input
-
-
-                    type="search"
-
-
-                    name="buscar"
-
-
-                    placeholder="Buscar productos..."
->
- 
-                <button type="submit">Buscar</button>
- 
-            </form>
- 
-        </div>
- 
- 
-        <!-- Navegación principal -->
+  <!-- Menú de navegación -->
 <nav aria-label="Menú principal">
  
             <ul>
  
                 <li>
-<a href="file:///Macintosh HD/Users/brii/Downloads/productos/productos.html">
-
-
-                        Productos
-</a>
+<a href="productos.html">Productos</a>
+ 
+                    <ul>
+<li><a href="productos.html">Paletas</a></li>
+<li><a href="productos.html">Helados</a></li>
+<li><a href="productos.html">Nieves</a></li>
+</ul>
 </li>
  
                 <li>
-<a href="file:///Macintosh HD/Users/brii/Downloads/nosotros/nosotros.html">
-
-
-                        Nosotros
-</a>
+<a href="nosotros.html">Nosotros</a>
 </li>
  
                 <li>
-<a href="file:///Macintosh HD/Users/brii/Downloads/sucursales/sucursales.html">
-
-
-                        Sucursales
-</a>
+<a href="sucursales.html">Sucursales</a>
 </li>
  
                 <li>
-<a href="file:///Macintosh HD/Users/brii/Downloads/contacto/contacto.html">
-
-
-                        Contacto
-</a>
+<a href="contacto.html">Contacto</a>
 </li>
  
             </ul>
  
         </nav>
  
+
     </header>
+
  
  
     <!-- =================================
