@@ -12,25 +12,71 @@
 
     <a href="#contenido">Saltar al contenido principal</a>
 
-    <!-- ENCABEZADO Y NAVEGACIÓN -->
-    <header>
-        <div>
-            <a href="productos.html" aria-label="La Michoacana, página de productos">
-                La Michoacana
-            </a>
-        </div>
+   <!-- =================================
 
-        <nav aria-label="Navegación principal">
+         HEADER
+
+    ================================== -->
+ 
+    <header>
+ 
+        <!-- Logotipo -->
+<div class="logo">
+<a href="../index.html">
+<img src="../img/logo.png"
+
+                     alt="Logotipo de La Michoacana">
+</a>
+</div>
+ 
+  <!-- Buscador -->
+<div class="buscador">
+    <form action="productos.html" method="get" role="search">
+        <input
+            type="search"
+            id="buscar"
+            name="search"
+            placeholder="Buscar productos..."
+            required
+        >
+        <button type="submit">Buscar</button>
+    </form>
+</div>			
+ 
+              <!-- Menú de navegación -->
+<nav aria-label="Menú principal">
+ 
             <ul>
+ 
                 <li>
-                    <a href="productos.html">Productos</a>
-                </li>
+<a href="productos.html">Productos</a>
+ 
+                    <ul>
+<li><a href="paletas.html">Paletas</a></li>
+<li><a href="helados.html">Helados</a></li>
+<li><a href="nieves.html">Nieves</a></li>
+</ul>
+</li>
+ 
                 <li>
-                    <a href="promociones.html" aria-current="page">Promociones</a>
-                </li>
+<a href="nosotros.html">Nosotros</a>
+</li>
+ 
+                <li>
+<a href="sucursales.html">Sucursales</a>
+</li>
+ 
+                <li>
+<a href="contacto.html">Contacto</a>
+</li>
+ 
             </ul>
+ 
         </nav>
+ 
     </header>
+ 
+ 
 
     <!-- PRESENTACIÓN PRINCIPAL -->
     <section aria-labelledby="titulo-principal">
@@ -261,23 +307,80 @@
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer>
-
-        <p><strong>La Michoacana</strong></p>
-
-        <p>El sabor de la tradición mexicana.</p>
-
-        <nav aria-label="Navegación del pie de página">
+   	<footer>
+ 
+        <!-- Enlaces del sitio -->
+<div class="enlaces-footer">
+ 
+            <h3>Explora</h3>
+ 
             <ul>
-                <li><a href="productos.html">Consultar productos</a></li>
-                <li><a href="promociones.html">Consultar promociones</a></li>
-            </ul>
-        </nav>
-
-        <p>
-            <small>Proyecto académico de diseño web. Contenido demostrativo.</small>
-        </p>
-
+<li><a href="../index.html">Inicio</a></li>
+<li><a href="productos.html">Nuestros productos</a></li>
+<li><a href="promociones.html">Promociones</a></li>
+<li><a href="especialidades.html">Nuestros sabores</a></li>
+<li><a href="nosotros.html">Sobre nosotros</a></li>
+<li><a href="contacto.html">Contáctanos</a></li>
+</ul>
+ 
+        </div>
+ 
+ 
+        <!-- Información de contacto -->
+<div class="informacion-contacto">
+ 
+            <h3>Contáctanos</h3>
+ 
+            <address>
+ 
+                <p>
+                    Visítanos:
+<a href="sucursales.html">
+                        Consulta nuestras sucursales
+</a>
+</p>
+ 
+                <p>
+                    Teléfono:
+<a href="tel:+520000000000">
+                        Número de contacto
+</a>
+</p>
+ 
+                <p>
+                    Correo:
+<a href="mailto:contacto@lamichoacana.com">
+                        Correo de contacto
+</a>
+</p>
+ 
+            </address>
+	
+            <!-- Redes sociales -->
+<div class="redes-sociales">
+ 
+                <h3>Síguenos en redes sociales</h3>
+ 
+                <a href="#" target="_blank">Facebook</a>
+ 
+                <a href="#" target="_blank">Instagram</a>
+ 
+                <a href="#" target="_blank">TikTok</a>
+ 
+            </div>
+	</div>
+ 
+ 
+        <!-- Derechos reservados -->
+<div class="derechos">
+ 
+            <p>
+&copy; 2026 La Michoacana.
+                Todos los derechos reservados.
+</p>
+ 
+        </div>
+ 
     </footer>
 
 </body>
