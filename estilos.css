@@ -802,5 +802,23 @@ footer .derechos {
     }
 }
 
+/* ==========================================================================
+   13. RESALTADO DEL BUSCADOR
+   ========================================================================== */
+mark.resaltado {
+    background-color: #ffe066;
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 3px;
+}
 
+mark.resaltado-actual {
+    background-color: #ffb703;
+    outline: 2px solid #fb8500;
+}
 
+.aviso-busqueda {
+    background: #fff3cd;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+}
