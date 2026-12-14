@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce la historia, misión, visión, objetivos y valores de La Michoacana, una marca inspirada en la tradición mexicana.">
+    <title>Nosotros | La Michoacana</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <a href="#contenido">Saltar al contenido principal</a>
+
+    <!-- =================================
+         ENCABEZADO Y NAVEGACIÓN
+    ================================== -->
+    <header>
+
+        <!-- Logotipo -->
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/logo.png" alt="Logotipo de La Michoacana">
+            </a>
+        </div>
+
+        <!-- Buscador -->
+        <div class="buscador">
+            <form action="productos.html" method="get" role="search">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input
+                    type="search"
+                    id="buscar"
+                    name="search"
+                    placeholder="Buscar productos..."
+                    required
+                >
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav aria-label="Menú principal">
+            <ul>
+                <li>
+                    <a href="productos.html">Productos</a>
+                    <ul>
+                        <li><a href="productos.html">Paletas</a></li>
+                        <li><a href="productos.html">Helados</a></li>
+                        <li><a href="productos.html">Nieves</a></li>
+                    </ul>
+                </li>
+                <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
+                <li><a href="sucursales.html">Sucursales</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- =================================
+         CONTENIDO PRINCIPAL
+    ================================== -->
+    <main id="contenido">
+
+        <!-- PRESENTACIÓN PRINCIPAL (COHERENTE CON CONTACTO.HTML) -->
+        <section
+            class="banner-interno banner-nosotros banner-principal banner-contacto"
+            aria-labelledby="titulo-principal"
+        >
+            <div class="contenido-banner">
+                <h1 id="titulo-principal">¡Un mundo de sabor!</h1>
+
+                <p>
+                    En La Michoacana creemos que los mejores momentos se disfrutan
+                    con algo dulce, conservando los sabores tradicionales que han
+                    acompañado a las familias mexicanas.
+                </p>
+
+                <a href="#mision">Conoce nuestra historia</a>
+            </div>
+			   <div class="imagen-banner">
+                <img
+                    src="../img/banner.png"
+                    alt="Conos de helado de diferentes sabores"
+                >
+            </div>
+
+        </section>
+
+        <!-- NOSOTROS -->
+        <section
+            id="nosotros"
+            class="seccion-nosotros-intro"
+            aria-labelledby="titulo-nosotros"
+        >
+            <h2 id="titulo-nosotros">Una tradición llena de sabor</h2>
+
+            <p>
+                En La Michoacana creemos que los mejores momentos
+                se disfrutan con algo dulce. Somos una marca inspirada
+                en la tradición mexicana, dedicada a ofrecer una gran
+                variedad de helados, paletas, nieves y especialidades.
+            </p>
+
+            <p>
+                Nuestro propósito es compartir alegría, frescura y
+                experiencias deliciosas, conservando los sabores
+                tradicionales que han acompañado a las familias
+                durante generaciones.
+            </p>
+        </section>
+
+        <section
+    id="mision-vision"
+    class="carrusel-mision-vision"
+    aria-label="Misión y visión"
+>
+    <div class="carrusel-ventana">
+        <div class="carrusel-track" id="track-mision-vision">
+            <article id="mision" class="tarjeta-mision-vision carrusel-slide" aria-labelledby="titulo-mision">
+                <img
+                    src="../img/vision.jpeg"
+                    alt="Paletas de helado de colores"
+                    loading="lazy"
+                >
+                <h2 id="titulo-mision">Nuestra misión</h2>
+                <p>
+                    Ofrecer productos deliciosos y de calidad, brindando
+                    una atención amable y una experiencia agradable a
+                    cada cliente. Buscamos satisfacer diferentes gustos
+                    mediante una gran variedad de helados, paletas,
+                    nieves y especialidades para compartir momentos felices.
+                </p>
+            </article>
+
+            <article id="vision" class="tarjeta-mision-vision carrusel-slide" aria-labelledby="titulo-vision">
+                <img
+                    src="../img/mision.jpeg"
+                    alt="Helado artesanal"
+                    loading="lazy"
+                >
+                <h2 id="titulo-vision">Nuestra visión</h2>
+                <p>
+                    Ser una marca reconocida por su tradición, variedad
+                    y calidad, conservando la esencia de los sabores
+                    mexicanos y evolucionando constantemente para llegar
+                    a más personas con nuevas experiencias llenas de sabor.
+                </p>
+            </article>
+        </div>
+    </div>
+
+    <div class="carrusel-controles">
+        <button
+            type="button"
+            id="btn-desplazar-mv"
+            class="btn-carrusel-mv"
+            aria-controls="track-mision-vision"
+        >
+            Ver visión →
+        </button>
+    </div>
+</section>
+        <!-- OBJETIVOS -->
+        <section id="objetivos" aria-labelledby="titulo-objetivos">
+            <h2 id="titulo-objetivos">Nuestros objetivos</h2>
+
+            <img
+                src="../img/objetivos.jpeg"
+                alt="Variedad de helados"
+                loading="lazy"
+            >
+
+            <article>
+                <h3>Calidad y frescura</h3>
+                <p>
+                    Ofrecer productos deliciosos, procurando mantener
+                    su frescura y calidad en cada preparación.
+                </p>
+            </article>
+
+            <article>
+                <h3>Satisfacción del cliente</h3>
+                <p>
+                    Brindar una atención amable y cercana para que
+                    cada visita se convierta en una experiencia agradable.
+                </p>
+            </article>
+
+            <article>
+                <h3>Conservar la tradición</h3>
+                <p>
+                    Mantener vivos los sabores tradicionales mexicanos
+                    y compartirlos con nuevas generaciones.
+                </p>
+            </article>
+
+            <article>
+                <h3>Innovación y variedad</h3>
+                <p>
+                    Incorporar nuevos sabores y combinaciones que
+                    permitan ofrecer opciones para todos los gustos.
+                </p>
+            </article>
+
+            <article>
+                <h3>Crear momentos felices</h3>
+                <p>
+                    Acompañar a nuestros clientes en sus momentos
+                    especiales y crear recuerdos inolvidables.
+                </p>
+            </article>
+
+            <article>
+                <h3>Mejora continua</h3>
+                <p>
+                    Mejorar constantemente nuestros productos y
+                    servicios para cumplir con las expectativas
+                    de nuestros clientes.
+                </p>
+            </article>
+        </section>
+
+        <!-- VALORES -->
+        <section id="valores" aria-labelledby="titulo-valores">
+            <h2 id="titulo-valores">Nuestros valores</h2>
+
+            <article>
+                <h3>Calidad</h3>
+                <p>Nos esforzamos por ofrecer productos deliciosos y satisfactorios.</p>
+            </article>
+
+            <article>
+                <h3>Tradición</h3>
+                <p>Conservamos la esencia de los sabores mexicanos.</p>
+            </article>
+
+            <article>
+                <h3>Amabilidad</h3>
+                <p>Ofrecemos un trato cordial y respetuoso a nuestros clientes.</p>
+            </article>
+
+            <article>
+                <h3>Compromiso</h3>
+                <p>Trabajamos para brindar experiencias agradables en cada visita.</p>
+            </article>
+
+            <article>
+                <h3>Alegría</h3>
+                <p>Queremos transmitir felicidad a través de cada uno de nuestros productos.</p>
+            </article>
+        </section>
+
+        <!-- MENSAJE FINAL (ESTILO DESTACADO MORADO COMO EN CONTACTO) -->
+        <section
+            id="mensaje-final"
+            class="seccion-contacto mensaje-contacto"
+            aria-labelledby="titulo-mensaje-final"
+        >
+            <h2 id="titulo-mensaje-final">¡Gracias por ser parte de nuestra historia!</h2>
+
+            <p>
+                Nos encanta acompañarte en tus momentos especiales.
+                Queremos compartir contigo experiencias llenas de
+                sabor, frescura y alegría.
+            </p>
+
+            <p><strong>La Michoacana es... ¡Natural!</strong></p>
+        </section>
+
+        <!-- APARTADO DE CONTACTO EN CUADRO DIFERENTE AL FONDO CREMA -->
+        <section
+            id="contacto-nosotros"
+            class="seccion-contacto bloque-contacto-nosotros"
+            aria-labelledby="titulo-contacto-nosotros"
+        >
+            <h2 id="titulo-contacto-nosotros">¿Quieres ponerte en contacto con nosotros?</h2>
+
+            <p class="introduccion-contacto">
+                Escríbenos si tienes dudas sobre nuestras sucursales, sabores,
+                pedidos o comentarios para nuestro equipo.
+            </p>
+
+            <div class="acciones-contacto-nosotros">
+                <a href="contacto.html" class="boton-contacto-principal">Ir a la página de contacto</a>
+                <a href="https://wa.me/529213075267" target="_blank" rel="noopener noreferrer" class="enlace-contacto-secundario">
+                    WhatsApp: +52 921 307 5267
+                </a>
+                <a href="mailto:info@heladoslamichoacana.net" class="enlace-contacto-secundario">
+                    info@heladoslamichoacana.net
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================
+         PIE DE PÁGINA
+    ================================== -->
+       <footer>
+ 
+        <!-- Enlaces del sitio -->
+<div class="enlaces-footer">
+ 
+            <h3>Explora</h3>
+ 
+            <ul>
+<li><a href="../index.html">Inicio</a></li>
+<li><a href="productos.html">Nuestros productos</a></li>
+<li><a href="promociones.html">Promociones</a></li>
+<li><a href="especialidades.html">Nuestros sabores</a></li>
+<li><a href="nosotros.html">Sobre nosotros</a></li>
+<li><a href="contacto.html">Contáctanos</a></li>
+</ul>
+ 
+        </div>
+ 
+ 
+        <!-- Información de contacto -->
+<div class="informacion-contacto">
+ 
+            <h3>Contáctanos</h3>
+ 
+            <address>
+ 
+                <p>
+                    Visítanos:
+<a href="sucursales.html">
+                        Consulta nuestras sucursales
+</a>
+</p>
+ 
+                <p>
+                    Teléfono:
+<a href="tel:+520000000000">
+                        Número de contacto
+</a>
+</p>
+ 
+                <p>
+                    Correo:
+<a href="mailto:contacto@lamichoacana.com">
+                        Correo de contacto
+</a>
+</p>
+ 
+            </address>
+	
+               </div>
+ 
+ 
+        <!-- Redes sociales -->
+ 
+        <div class="redes-sociales">
+ 
+            <h3>Síguenos en redes sociales</h3>
+ 
+            <a href="#" target="_blank">Facebook</a>
+ 
+            <a href="#" target="_blank">Instagram</a>
+ 
+            <a href="#" target="_blank">TikTok</a>
+ 
+        </div>
+ 
+ 
+        <!-- Derechos reservados -->
+<div class="derechos">
+ 
+            <p>
+&copy; 2026 La Michoacana.
+                Todos los derechos reservados.
+</p>
+ 
+        </div>
+ 
+    </footer>
+<script>
+    (function () {
+        const track = document.getElementById("track-mision-vision");
+        const boton = document.getElementById("btn-desplazar-mv");
+        if (!track || !boton) return;
+
+        let indiceActual = 0;
+        const totalSlides = track.children.length;
+
+        function actualizarCarrusel() {
+            track.style.transform = `translateX(-${indiceActual * 100}%)`;
+            boton.textContent = indiceActual === 0 ? "Ver visión →" : "← Ver misión";
+        }
+
+        boton.addEventListener("click", function () {
+            indiceActual = (indiceActual + 1) % totalSlides;
+            actualizarCarrusel();
+        });
+
+        actualizarCarrusel();
+    })();
+</script>
+</body>
+</html>

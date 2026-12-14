@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="¡Ponte en contacto con La Michoacana! Encuentra nuestras redes sociales, WhatsApp y correo electrónico."
+    >
+
+    <title>Contacto | La Michoacana</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <a href="#contenido">Saltar al contenido principal</a>
+
+    <!-- =================================
+         ENCABEZADO Y NAVEGACIÓN
+    ================================== -->
+
+    <header>
+
+        <!-- Logotipo -->
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/logo.png" alt="Logotipo de La Michoacana">
+            </a>
+        </div>
+
+        <!-- Buscador -->
+        <div class="buscador">
+            <form action="productos.html" method="get" role="search">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input
+                    type="search"
+                    id="buscar"
+                    name="search"
+                    placeholder="Buscar productos..."
+                    required
+                >
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav aria-label="Menú principal">
+            <ul>
+                <li>
+                    <a href="productos.html">Productos</a>
+                    <ul>
+                        <li><a href="productos.html">Paletas</a></li>
+                        <li><a href="productos.html">Helados</a></li>
+                        <li><a href="productos.html">Nieves</a></li>
+                    </ul>
+                </li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="sucursales.html">Sucursales</a></li>
+                <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- =================================
+         CONTENIDO PRINCIPAL
+    ================================== -->
+
+    <main id="contenido">
+
+        <!-- PRESENTACIÓN PRINCIPAL -->
+        <section
+            class="banner-interno banner-contacto banner-principal"
+            aria-labelledby="titulo-principal"
+        >
+
+            <div class="contenido-banner">
+
+                <h1 id="titulo-principal">¡Estamos para escucharte!</h1>
+
+                <p>
+                    ¿Tienes alguna duda, sugerencia o quieres saber más sobre nosotros?
+                </p>
+
+                <p>
+                    En La Michoacana nos encanta escuchar a nuestra comunidad.
+                    Escríbenos y estaremos encantados de conocer tus comentarios.
+                </p>
+
+                <a href="#medios-contacto">Contáctanos</a>
+
+            </div>
+	<div class="imagen-banner">
+                <img
+                    src="../img/c.png"
+                    alt="Conos de helado de diferentes sabores" width="450"
+                >
+            </div>
+        </section>
+
+        <!-- MEDIOS DE CONTACTO -->
+        <section
+            id="medios-contacto"
+            class="seccion-contacto"
+            aria-labelledby="titulo-medios"
+        >
+
+            <h2 id="titulo-medios">Nuestros medios de contacto</h2>
+
+            <p class="introduccion-contacto">
+                Puedes comunicarte con nosotros a través de nuestras redes
+                sociales, WhatsApp o correo electrónico. Elige el medio que
+                te resulte más cómodo. ¡Será un gusto atenderte!
+            </p>
+
+            <div class="tarjetas-contacto">
+
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/share/1FFmco5KUp/"
+                   class="tarjeta-contacto facebook"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                    <h3>Facebook</h3>
+                    <p>Síguenos y conoce nuestras novedades.</p>
+                </a>
+
+                <!-- INSTAGRAM -->
+                <a href="https://www.instagram.com/paleteriayneveria.lamichoacana?knvt=d290czVnZm5lMGZ3"
+                   class="tarjeta-contacto instagram"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <h3>Instagram</h3>
+                    <p>Descubre nuestros productos y publicaciones.</p>
+                </a>
+
+                <!-- WHATSAPP -->
+                <a href="https://wa.me/529213075267"
+                   class="tarjeta-contacto whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    <h3>WhatsApp</h3>
+                    <p>Escríbenos al +52 921 307 5267.</p>
+                </a>
+
+                <!-- CORREO ELECTRÓNICO -->
+                <a href="mailto:info@heladoslamichoacana.net"
+                   class="tarjeta-contacto correo">
+
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    <h3>Correo electrónico</h3>
+                    <p>info@heladoslamichoacana.net</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- MENSAJE A LA COMUNIDAD -->
+        <section
+            class="seccion-contacto mensaje-contacto"
+            aria-labelledby="titulo-mensaje"
+        >
+
+            <h2 id="titulo-mensaje">¡Queremos escucharte!</h2>
+
+            <p>
+                Escríbenos para resolver dudas sobre nuestros productos,
+                horarios, promociones o sucursales, o compártenos tus
+                comentarios para seguir mejorando tu experiencia en familia.
+            </p>
+
+        </section>
+
+        <!-- FORMULARIO DE CONTACTO -->
+        <section
+            class="seccion-contacto"
+            aria-labelledby="titulo-formulario"
+        >
+
+            <h2 id="titulo-formulario">Envíanos tus comentarios</h2>
+
+            <p class="introduccion-contacto">
+                Nos interesa conocer tu opinión. Completa los siguientes
+                campos para compartir tus dudas o sugerencias. Los campos
+                marcados con * son obligatorios.
+            </p>
+
+            <div class="formulario-contacto">
+
+                <form action="#" method="get">
+
+                    <div>
+                        <label for="nombre">Nombre completo *</label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            autocomplete="name"
+                            placeholder="Escribe tu nombre"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="correo">Correo electrónico *</label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            autocomplete="email"
+                            placeholder="ejemplo@correo.com"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="asunto">Asunto *</label>
+
+                        <input
+                            type="text"
+                            id="asunto"
+                            name="asunto"
+                            placeholder="¿Sobre qué deseas contactarnos?"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="mensaje">Mensaje *</label>
+
+                        <textarea
+                            id="mensaje"
+                            name="mensaje"
+                            rows="6"
+                            placeholder="Escribe aquí tus dudas, comentarios o sugerencias..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit">Enviar mensaje</button>
+
+                </form>
+
+                <p>
+                    Este formulario es una demostración académica.
+                    No almacena ni envía información a un servidor.
+                    Para comunicarte directamente con nosotros,
+                    utiliza nuestros medios de contacto oficiales.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMACIÓN ADICIONAL -->
+        <section class="ayuda-contacto" aria-labelledby="titulo-ayuda">
+
+            <h2 id="titulo-ayuda">Estamos para ayudarte</h2>
+
+            <p>
+                Si necesitas información sobre la disponibilidad de
+                productos, horarios, promociones o sucursales, puedes
+                comunicarte directamente mediante WhatsApp o correo
+                electrónico.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- =================================
+         PIE DE PÁGINA
+    ================================== -->
+
+    <footer>
+ 
+        <!-- Enlaces del sitio -->
+<div class="enlaces-footer">
+ 
+            <h3>Explora</h3>
+ 
+            <ul>
+<li><a href="../index.html">Inicio</a></li>
+<li><a href="productos.html">Nuestros productos</a></li>
+<li><a href="promociones.html">Promociones</a></li>
+<li><a href="especialidades.html">Nuestros sabores</a></li>
+<li><a href="nosotros.html">Sobre nosotros</a></li>
+<li><a href="contacto.html">Contáctanos</a></li>
+</ul>
+ 
+        </div>
+ 
+ 
+        <!-- Información de contacto -->
+<div class="informacion-contacto">
+ 
+            <h3>Contáctanos</h3>
+ 
+            <address>
+ 
+                <p>
+                    Visítanos:
+<a href="sucursales.html">
+                        Consulta nuestras sucursales
+</a>
+</p>
+ 
+                <p>
+                    Teléfono:
+<a href="tel:+520000000000">
+                        Número de contacto
+</a>
+</p>
+ 
+                <p>
+                    Correo:
+<a href="mailto:contacto@lamichoacana.com">
+                        Correo de contacto
+</a>
+</p>
+ 
+            </address>
+	
+               </div>
+ 
+ 
+        <!-- Redes sociales -->
+ 
+        <div class="redes-sociales">
+ 
+            <h3>Síguenos en redes sociales</h3>
+ 
+            <a href="#" target="_blank">Facebook</a>
+ 
+            <a href="#" target="_blank">Instagram</a>
+ 
+            <a href="#" target="_blank">TikTok</a>
+ 
+        </div>
+ 
+ 
+        <!-- Derechos reservados -->
+<div class="derechos">
+ 
+            <p>
+&copy; 2026 La Michoacana.
+                Todos los derechos reservados.
+</p>
+ 
+        </div>
+ 
+    </footer>
+
+</body>
+</html>

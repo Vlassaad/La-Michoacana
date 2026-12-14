@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre los productos de La Michoacana: paletas, helados, nieves, aguas frescas y antojitos.">
+    <title>Productos | La Michoacana</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body> <script src="../js/app.js" defer></script>
+
+    <a href="#contenido">Saltar al contenido principal</a>
+
+    <!-- =================================
+         ENCABEZADO Y NAVEGACIÓN
+    ================================== -->
+
+    <header>
+
+        <!-- Logotipo -->
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/logo.png" alt="Logotipo de La Michoacana">
+            </a>
+        </div>
+
+        <!-- Buscador -->
+        <div class="buscador">
+            <form action="productos.html" method="get" role="search">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input
+                    type="search"
+                    id="buscar"
+                    name="search"
+                    placeholder="Buscar productos..."
+                    required
+                >
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav aria-label="Menú principal">
+            <ul>
+                <li>
+                    <a href="productos.html" aria-current="page">Productos</a>
+                    <ul>
+                        <li><a href="productos.html">Paletas</a></li>
+                        <li><a href="productos.html">Helados</a></li>
+                        <li><a href="productos.html">Nieves</a></li>
+                    </ul>
+                </li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="sucursales.html">Sucursales</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+				<li><a href="carrito-de-compras.html"><img src="../img/carrito de compras.png" width="35"></a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- =================================
+         CONTENIDO PRINCIPAL
+    ================================== -->
+
+    <main id="contenido">
+
+        <!-- PRESENTACIÓN PRINCIPAL -->
+        <section
+            class="banner-interno banner-productos banner-principal banner-contacto"
+            aria-labelledby="titulo-principal"
+        >
+
+          <div class="contenido-banner">
+
+                <h1 id="titulo-principal">Un sabor para cada antojo</h1>
+
+            <p>
+                    Descubre nuestra variedad de paletas, helados, nieves y bebidas
+                    inspiradas en los sabores tradicionales de México.
+              </p>
+
+              <a href="#catalogo" class="explorar-productos">Explorar nuestros productos</a>
+
+            </div>
+
+            <div class="imagen-banner">
+                <img
+                    src="../img/productos.jpeg"
+                    alt="Conos de helado de diferentes sabores"
+                >
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section
+            id="catalogo"
+            class="seccion-caja"
+            aria-labelledby="titulo-catalogo"
+        >
+
+            <h2 id="titulo-catalogo">Nuestro catálogo de productos</h2>
+
+            <p>
+                Conoce algunas de las categorías de productos que puedes
+                encontrar en una paletería La Michoacana. La disponibilidad
+                de sabores puede variar según la sucursal y la temporada.
+            </p>
+
+            <!-- PALETAS DE AGUA -->
+            <article>
+                <img
+                    src="../img/paletas-de-agua.jpg"
+                    alt="Paletas heladas de diferentes colores y sabores frutales"
+                    loading="lazy"
+                >
+
+                <h3>Paletas de agua</h3>
+
+                <p>
+                    Paletas refrescantes elaboradas a base de agua y sabores
+                    frutales como limón, fresa, mango, tamarindo y guayaba.
+                </p>
+            </article>
+
+            <!-- PALETAS DE CREMA -->
+            <article>
+                <img
+                    src="../img/paletas-de-crema.jpg"
+                    alt="Helado cremoso servido en una copa"
+                    loading="lazy"
+                >
+
+                <h3>Paletas de crema</h3>
+
+                <p>
+                    Opciones de textura suave y cremosa con sabores como
+                    vainilla, chocolate, fresa, coco y nuez.
+                </p>
+            </article>
+
+            <!-- HELADOS Y NIEVES -->
+            <article>
+                <img
+                    src="../img/helados-vaso.png"
+                    alt="Conos de helado de diferentes sabores"
+                    loading="lazy"
+                >
+
+                <h3>Helados y nieves</h3>
+
+                <p>
+                    Disfruta de helados y nieves en vaso o cono. Existen
+                    opciones de agua y de crema con diferentes sabores.
+                </p>
+            </article>
+
+            <!-- AGUAS FRESCAS -->
+            <article>
+                <img
+                    src="../img/aguas-frescas.png"
+                    alt="Bebida fría de fruta servida en un vaso"
+                    loading="lazy"
+                >
+
+                <h3>Aguas frescas</h3>
+
+                <p>
+                    Bebidas tradicionales preparadas con sabores como
+                    horchata, jamaica, limón y tamarindo.
+                </p>
+            </article>
+
+            <!-- FRUTA PREPARADA -->
+            <article>
+                <img
+                    src="../img/fruta-preparada.png"
+                    alt="Postre frío de fruta con ingredientes dulces"
+                    loading="lazy"
+                >
+
+                <h3>Fruta preparada</h3>
+
+                <p>
+                    Combinaciones de fruta fresca que pueden acompañarse
+                    con crema, limón, chile y otros ingredientes.
+                </p>
+            </article>
+
+            <!-- ANTOJITOS -->
+            <article>
+                <img
+                    src="../img/chocobananas.jpg"
+                    alt="Postre helado decorado con diferentes ingredientes"
+                    loading="lazy"
+                >
+
+                <h3>Antojitos y especialidades</h3>
+
+                <p>
+                    Algunas sucursales ofrecen mangonadas, esquimales,
+                    chocobananas, botanas y otras preparaciones especiales.
+                </p>
+            </article>
+
+      </section>
+
+        <!-- INFORMACIÓN ADICIONAL -->
+        <section class="aviso-pagina" aria-labelledby="informacion-importante">
+
+            <h2 id="informacion-importante">Información importante</h2>
+
+            <p>
+                Las imágenes son ilustrativas. Los productos, ingredientes,
+                sabores, tamaños y precios pueden variar entre establecimientos.
+            </p>
+
+            <p>
+                Si tienes alguna alergia alimentaria, consulta directamente
+                con el establecimiento sobre los ingredientes y posibles
+                trazas de alérgenos.
+            </p>
+
+        </section>
+
+        <!-- ENLACE A PROMOCIONES -->
+        <section
+            class="seccion-caja seccion-destacada"
+            aria-labelledby="titulo-promociones"
+        >
+
+            <h2 id="titulo-promociones">¡Descubre nuestras promociones!</h2>
+
+            <p>
+                Conoce las propuestas y ofertas demostrativas que tenemos
+                preparadas para compartir momentos especiales.
+            </p>
+
+            <a href="promociones.html">Consultar promociones</a>
+
+        </section>
+</main>
+
+    <!-- =================================
+         PIE DE PÁGINA
+    ================================== -->
+
+        <footer>
+ 
+        <!-- Enlaces del sitio -->
+<div class="enlaces-footer">
+ 
+            <h3>Explora</h3>
+ 
+            <ul>
+<li><a href="../index.html">Inicio</a></li>
+<li><a href="productos.html">Nuestros productos</a></li>
+<li><a href="promociones.html">Promociones</a></li>
+<li><a href="especialidades.html">Nuestros sabores</a></li>
+<li><a href="nosotros.html">Sobre nosotros</a></li>
+<li><a href="contacto.html">Contáctanos</a></li>
+</ul>
+ 
+        </div>
+ 
+ 
+        <!-- Información de contacto -->
+<div class="informacion-contacto">
+ 
+            <h3>Contáctanos</h3>
+ 
+            <address>
+ 
+                <p>
+                    Visítanos:
+<a href="sucursales.html">
+                        Consulta nuestras sucursales
+</a>
+</p>
+ 
+                <p>
+                    Teléfono:
+<a href="tel:+520000000000">
+                        Número de contacto
+</a>
+</p>
+ 
+                <p>
+                    Correo:
+<a href="mailto:contacto@lamichoacana.com">
+                        Correo de contacto
+</a>
+</p>
+ 
+            </address>
+	
+               </div>
+ 
+ 
+        <!-- Redes sociales -->
+ 
+        <div class="redes-sociales">
+ 
+            <h3>Síguenos en redes sociales</h3>
+ 
+            <a href="#" target="_blank">Facebook</a>
+ 
+            <a href="#" target="_blank">Instagram</a>
+ 
+            <a href="#" target="_blank">TikTok</a>
+ 
+        </div>
+ 
+ 
+        <!-- Derechos reservados -->
+<div class="derechos">
+ 
+            <p>
+&copy; 2026 La Michoacana.
+                Todos los derechos reservados.
+</p>
+ 
+        </div>
+ 
+    </footer>
+
+</body>
+</html>

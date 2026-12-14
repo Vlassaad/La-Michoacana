@@ -1,0 +1,1750 @@
+/* ==========================================================================
+   1. IMPORTACIÓN DE TIPOGRAFÍAS (Equivalentes web a Haniva y Mont)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   2. VARIABLES DE MARCA Y CONFIGURACIÓN BASE
+   ========================================================================== */
+:root {
+    --rosa-mexicano: #EE4B94;     /* Color principal (70% identidad) */
+    --rosa-suave: #FDE4F0;        /* Apoyo visual para degradados y tarjetas */
+    --morado-oscuro: #6E3EAB;     /* Textos, contrastes y estados hover (20%) */
+    --amarillo: #FCD804;          /* Acentos, botones y títulos clave (10%) */
+    --crema: #FDFAE2;             /* Fondo principal para equilibrio visual */
+    --blanco: #FFFFFF;
+
+    --fuente-titulos: 'Fredoka', sans-serif;      /* Estilo Haniva: juvenil y redondeada */
+    --fuente-textos: 'Montserrat', sans-serif;    /* Estilo Mont: moderna y legible */
+
+    --radio-tarjeta: 24px;
+    --radio-pildora: 50px;
+    --sombra-suave: 0 10px 25px rgba(110, 62, 171, 0.12);
+    --sombra-hover: 0 14px 30px rgba(238, 75, 148, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--crema);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-textos);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Accesibilidad: Enlace saltar al contenido */
+a[href="#contenido"] {
+    position: absolute;
+    left: -9999px;
+    background: var(--amarillo);
+    color: var(--morado-oscuro);
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: var(--radio-pildora);
+    z-index: 1000;
+}
+
+a[href="#contenido"]:focus {
+    left: 20px;
+    top: 20px;
+}
+
+/* Accesibilidad: texto solo para lectores de pantalla (etiquetas ocultas) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   3. TIPOGRAFÍA JERÁRQUICA
+   ========================================================================== */
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+h3 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   4. ENCABEZADO (HEADER, BUSCADOR Y NAVEGACIÓN)
+   ========================================================================== */
+header {
+    background-color: var(--crema);
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(238, 75, 148, 0.1);
+}
+
+header .logo img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+header .logo img:hover {
+    transform: rotate(-6deg) scale(1.05);
+}
+
+/* Buscador en forma de píldora rosa (como en la maqueta) */
+.buscador {
+    flex: 1;
+    max-width: 380px;
+    min-width: 220px;
+}
+
+.buscador form {
+    display: flex;
+    align-items: center;
+    background-color: var(--rosa-mexicano);
+    border-radius: var(--radio-pildora);
+    padding: 5px 8px 5px 20px;
+    box-shadow: 0 4px 12px rgba(238, 75, 148, 0.25);
+}
+
+/* Indicador de foco visible en toda la píldora */
+.buscador form:focus-within {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 2px;
+}
+
+.buscador input[type="search"] {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--blanco);
+    font-family: var(--fuente-textos);
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+}
+
+/* Evita el halo amarillo de "form input:focus" dentro de la píldora */
+.buscador input[type="search"]:focus {
+    box-shadow: none;
+}
+
+.buscador input[type="search"]::placeholder {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.buscador button {
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+    border: none;
+    border-radius: var(--radio-pildora);
+    padding: 8px 16px;
+    font-family: var(--fuente-titulos);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.buscador button:hover {
+    background-color: var(--blanco);
+    transform: scale(1.05);
+}
+
+/* Menú de navegación */
+header nav > ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+header nav > ul > li {
+    position: relative;
+}
+
+header nav a {
+    color: var(--rosa-mexicano);
+    font-family: var(--fuente-titulos);
+    font-size: 1.05rem;
+    padding: 8px 14px;
+    border-radius: var(--radio-pildora);
+    display: inline-block;
+}
+
+header nav a:hover,
+header nav a[aria-current="page"] {
+    background-color: var(--rosa-mexicano);
+    color: var(--blanco);
+}
+
+/* Submenú desplegable de Productos */
+header nav ul li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--blanco);
+    min-width: 170px;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: var(--sombra-suave);
+    border: 2px solid var(--rosa-suave);
+    z-index: 100;
+}
+
+header nav ul li:hover ul,
+header nav ul li:focus-within ul {
+    display: block;
+}
+
+header nav ul li ul li a {
+    display: block;
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 8px 15px;
+    color: var(--morado-oscuro);
+}
+
+header nav ul li ul li a:hover {
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+}
+
+/* ==========================================================================
+   5. BANNER PRINCIPAL (HERO)
+   ========================================================================== */
+.banner-principal {
+    background: linear-gradient(135deg, var(--rosa-mexicano) 0%, #f472ae 100%);
+    color: var(--blanco);
+    padding: 60px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 40px;
+    border-bottom-left-radius: 45px;
+    border-bottom-right-radius: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contenido-banner h1 {
+    color: var(--blanco);
+    text-shadow: 0 4px 12px rgba(110, 62, 171, 0.25);
+    margin-bottom: 5px;
+}
+
+.contenido-banner h2 {
+    color: var(--amarillo);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    text-transform: none;
+    margin-bottom: 20px;
+}
+
+.contenido-banner p {
+    font-size: 1.1rem;
+    max-width: 520px;
+    margin-bottom: 30px;
+    color: var(--crema);
+}
+
+/* Botón principal amarillo tipo píldora.
+   Se usa "main button[type=submit]" para que NO afecte al botón
+   "Buscar" del header (que tiene su propio estilo en .buscador button). */
+.contenido-banner a,
+.seccion-promociones a,
+main section > a[href*="productos"],
+main section > a[href*="promociones"],
+main button[type="submit"] {
+    display: inline-block;
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: var(--radio-pildora);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #d9b800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contenido-banner a:hover,
+.seccion-promociones a:hover,
+main section > a[href*="productos"]:hover,
+main section > a[href*="promociones"]:hover,
+main button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #d9b800;
+    background-color: var(--blanco);
+}
+
+.imagen-banner img {
+    margin: 0 auto;
+    max-height: 400px;
+    filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.18));
+    animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ==========================================================================
+   6. ACCESOS DIRECTOS (TARJETAS CON ARCO AMARILLO)
+   ========================================================================== */
+.accesos-directos {
+    background: linear-gradient(180deg, var(--rosa-suave) 0%, var(--crema) 100%);
+    padding: 60px 8%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.accesos-directos > h2 {
+    grid-column: 1 / -1;
+    color: var(--rosa-mexicano);
+    margin-bottom: 10px;
+}
+
+.accesos-directos article {
+    background-color: var(--amarillo);
+    padding: 14px 14px 20px;
+    border-radius: 140px 140px 24px 24px; /* Forma de arco de la maqueta */
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.3s ease;
+}
+
+.accesos-directos article:hover {
+    transform: translateY(-8px);
+}
+
+.accesos-directos article img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 130px 130px 16px 16px;
+    background-color: var(--rosa-mexicano);
+    margin-bottom: 15px;
+}
+
+.accesos-directos article h3 {
+    color: var(--morado-oscuro);
+    font-size: 1.35rem;
+}
+
+/* ==========================================================================
+   7. SECCIÓN PRODUCTOS (TÍTULO CON BARRA AMARILLA Y CATÁLOGO)
+   ========================================================================== */
+.seccion-productos {
+    padding: 60px 8%;
+}
+
+/* Efecto de título con barra amarilla lateral como en la maqueta */
+.seccion-productos > h2 {
+    color: var(--rosa-mexicano);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.seccion-productos > h2::after {
+    content: "";
+    flex: 1;
+    height: 18px;
+    background-color: var(--amarillo);
+    border-radius: var(--radio-pildora);
+}
+
+.seccion-productos > a {
+    display: inline-block;
+    color: var(--morado-oscuro);
+    font-weight: 700;
+    margin-bottom: 30px;
+    border-bottom: 3px solid var(--amarillo);
+}
+
+.catalogo-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.catalogo-productos .producto {
+    background-color: var(--blanco);
+    border-radius: var(--radio-tarjeta);
+    padding: 25px 20px;
+    text-align: center;
+    border: 3px solid transparent;
+    box-shadow: var(--sombra-suave);
+    transition: all 0.3s ease;
+}
+
+.catalogo-productos .producto:hover {
+    border-color: var(--rosa-mexicano);
+    transform: translateY(-8px);
+    box-shadow: var(--sombra-hover);
+}
+
+.catalogo-productos .producto img {
+    height: 190px;
+    margin: 0 auto 15px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.catalogo-productos .producto:hover img {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.catalogo-productos .producto h3 {
+    color: var(--morado-oscuro);
+}
+
+/* ==========================================================================
+   8. SECCIÓN PROMOCIONES (DESTACADO JUVENIL)
+   ========================================================================== */
+.seccion-promociones {
+    padding: 70px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Semicírculo rosa decorativo a la izquierda como en el diseño */
+.seccion-promociones::before {
+    content: "";
+    position: absolute;
+    left: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 240px;
+    height: 360px;
+    background-color: var(--rosa-mexicano);
+    border-radius: 0 200px 200px 0;
+    z-index: 0;
+}
+
+.seccion-promociones > h2,
+.contenido-promociones {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.seccion-promociones > h2 {
+    color: var(--rosa-mexicano);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    margin-bottom: 15px;
+}
+
+/* Pastilla amarilla "¡Promociones del mes!" */
+.contenido-promociones h3 {
+    display: inline-block;
+    background-color: var(--amarillo);
+    color: var(--rosa-mexicano);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    padding: 12px 36px;
+    border-radius: var(--radio-pildora);
+    margin-bottom: 20px;
+    box-shadow: 0 6px 15px rgba(252, 216, 4, 0.4);
+}
+
+.contenido-promociones p {
+    font-size: 1.15rem;
+    max-width: 550px;
+    margin: 0 auto 25px;
+}
+
+.contenido-promociones img {
+    max-width: 200px;
+    margin: 0 auto 25px;
+}
+
+/* ==========================================================================
+   9. SECCIÓN ESPECIALIDADES
+   ========================================================================== */
+.seccion-especialidades {
+    padding: 60px 8% 90px;
+    text-align: center;
+}
+
+.seccion-especialidades > h2 {
+    color: var(--amarillo);
+    text-shadow: 2px 2px 0px var(--rosa-mexicano);
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    margin-bottom: 40px;
+}
+
+.catalogo-especialidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.catalogo-especialidades article {
+    background-color: var(--rosa-mexicano);
+    border-radius: var(--radio-tarjeta);
+    padding: 18px;
+    color: var(--blanco);
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.3s ease;
+}
+
+.catalogo-especialidades article:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.catalogo-especialidades article img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+    background-color: var(--blanco);
+    margin-bottom: 15px;
+}
+
+.catalogo-especialidades article h3 {
+    color: var(--amarillo);
+    font-size: 1.35rem;
+}
+
+/* ==========================================================================
+   10. ESTILOS PARA PÁGINAS INTERNAS (Sucursales, Productos, Nosotros, etc.)
+   ========================================================================== */
+main:not(:has(.banner-principal)) {
+    padding: 50px 8%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+main:not(:has(.banner-principal)) section {
+    margin-bottom: 60px;
+}
+
+main:not(:has(.banner-principal)) h1 {
+    color: var(--rosa-mexicano);
+    margin-bottom: 15px;
+}
+
+main:not(:has(.banner-principal)) h2 {
+    color: var(--morado-oscuro);
+    margin-bottom: 20px;
+}
+
+/* Tarjetas de sucursales, productos internos y valores */
+#directorio-sucursales,
+#catalogo,
+#ofertas,
+#objetivos,
+#valores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+#directorio-sucursales > h2,
+#directorio-sucursales > p,
+#catalogo > h2,
+#catalogo > p,
+#ofertas > h2,
+#ofertas > p,
+#objetivos > h2,
+#objetivos > img,
+#valores > h2 {
+    grid-column: 1 / -1;
+}
+
+.tarjeta-sucursal,
+#catalogo article,
+#ofertas article,
+#objetivos article,
+#valores article {
+    background-color: var(--blanco);
+    border-radius: var(--radio-tarjeta);
+    padding: 25px;
+    box-shadow: var(--sombra-suave);
+    border-top: 6px solid var(--rosa-mexicano);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-sucursal:hover,
+#catalogo article:hover,
+#ofertas article:hover,
+#objetivos article:hover,
+#valores article:hover {
+    transform: translateY(-6px);
+    border-top-color: var(--amarillo);
+}
+
+.tarjeta-sucursal h3,
+#catalogo article h3,
+#ofertas article h3,
+#objetivos article h3,
+#valores article h3 {
+    color: var(--rosa-mexicano);
+    margin-bottom: 10px;
+}
+
+.tarjeta-sucursal a,
+#ofertas article a {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    padding: 10px 20px;
+    border-radius: var(--radio-pildora);
+    font-family: var(--fuente-titulos);
+    text-align: center;
+}
+
+.tarjeta-sucursal a:hover,
+#ofertas article a:hover {
+    background-color: var(--rosa-mexicano);
+}
+
+#catalogo article img,
+#ofertas article img,
+#mision img,
+#vision img {
+    border-radius: 16px;
+    margin-bottom: 15px;
+    max-height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Mapa satelital */
+.contenedor-mapa iframe {
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra-suave);
+    border: 4px solid var(--rosa-mexicano) !important;
+    margin: 20px 0;
+}
+
+/* Avisos (Aside) */
+aside {
+    background-color: var(--rosa-suave);
+    border-left: 8px solid var(--rosa-mexicano);
+    padding: 25px 30px;
+    border-radius: 18px;
+    margin-bottom: 50px;
+}
+
+/* Formularios */
+form div {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    font-family: var(--fuente-titulos);
+    color: var(--morado-oscuro);
+    margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 18px;
+    border: 2px solid var(--rosa-mexicano);
+    border-radius: 16px;
+    background-color: var(--blanco);
+    font-family: var(--fuente-textos);
+    color: var(--morado-oscuro);
+    outline: none;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: var(--morado-oscuro);
+    box-shadow: 0 0 0 4px rgba(252, 216, 4, 0.4);
+}
+
+/* ==========================================================================
+   11. PIE DE PÁGINA (FOOTER ROSA MEXICANO)
+   ========================================================================== */
+footer {
+    background-color: var(--rosa-mexicano);
+    color: var(--blanco);
+    padding: 60px 8% 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+
+footer h3 {
+    color: var(--amarillo);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+footer ul li {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: var(--blanco);
+    font-weight: 500;
+}
+
+footer a:hover {
+    color: var(--amarillo);
+    padding-left: 5px;
+}
+
+footer address {
+    font-style: normal;
+}
+
+.redes-sociales {
+    margin-top: 20px;
+}
+
+.redes-sociales a {
+    display: inline-block;
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-titulos);
+    padding: 6px 14px;
+    border-radius: var(--radio-pildora);
+    margin-right: 8px;
+    margin-top: 5px;
+    font-size: 0.9rem;
+}
+
+.redes-sociales a:hover {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    padding-left: 14px;
+}
+
+footer .derechos {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-top: 25px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   12. DISEÑO RESPONSIVO (MÓVILES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .banner-principal {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .contenido-banner p {
+        margin: 0 auto 25px;
+    }
+
+    .accesos-directos {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .seccion-promociones::before {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+
+    header nav > ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   13. RESALTADO DEL BUSCADOR
+   ========================================================================== */
+mark.resaltado {
+    background-color: #ffe066;
+    color: var(--morado-oscuro);
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+mark.resaltado-actual {
+    background-color: #ffb703;
+    outline: 2px solid #fb8500;
+}
+
+.aviso-busqueda {
+    background: #fff3cd;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   14. PÁGINA DE CONTACTO
+   ========================================================================== */
+
+/* --- Hero interno (mismo degradado rosa que el banner principal) --- */
+.banner-interno {
+    background: linear-gradient(135deg, var(--rosa-mexicano) 0%, #f472ae 100%);
+    color: var(--blanco);
+    padding: 60px 8%;
+    border-radius: 45px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+}
+
+/* Círculo amarillo decorativo */
+.banner-contacto::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    bottom: -90px;
+    width: 280px;
+    height: 280px;
+    background-color: var(--amarillo);
+    border-radius: 50%;
+    opacity: 0.9;
+    z-index: 0;
+}
+
+.banner-interno .contenido-banner {
+    position: relative;
+    z-index: 1;
+}
+
+/* Gana a "main:not(:has(.banner-principal)) h1", que lo pondría rosa sobre rosa */
+.banner-interno .contenido-banner h1 {
+    color: var(--blanco);
+    margin-bottom: 15px;
+}
+
+/* --- Cuadros de contacto (distintos al fondo crema general) --- */
+.seccion-contacto {
+    background-color: var(--rosa-suave);
+    border: 3px solid var(--rosa-mexicano);
+    border-radius: 32px;
+    padding: 45px 6%;
+    box-shadow: var(--sombra-suave);
+}
+
+.introduccion-contacto {
+    max-width: 700px;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+/* --- Tarjetas de medios de contacto --- */
+.tarjetas-contacto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-contacto {
+    --color-tarjeta: var(--rosa-mexicano);
+    background-color: var(--blanco);
+    color: var(--morado-oscuro);
+    border-top: 6px solid var(--color-tarjeta);
+    border-radius: var(--radio-tarjeta);
+    padding: 28px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--sombra-suave);
+    overflow-wrap: anywhere;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-contacto:hover,
+.tarjeta-contacto:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: var(--sombra-hover);
+}
+
+.tarjeta-contacto:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 3px;
+}
+
+.tarjeta-contacto i {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-tarjeta);
+    color: var(--blanco);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.tarjeta-contacto h3 {
+    color: var(--rosa-mexicano);
+}
+
+.tarjeta-contacto p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* Colores por medio (íconos reconocibles, bordes de la tarjeta) */
+.tarjeta-contacto.facebook  { --color-tarjeta: #1877F2; }
+.tarjeta-contacto.instagram { --color-tarjeta: #E1306C; }
+.tarjeta-contacto.whatsapp  { --color-tarjeta: #25A244; }
+.tarjeta-contacto.correo    { --color-tarjeta: var(--morado-oscuro); }
+
+/* --- Mensaje a la comunidad (cuadro morado) --- */
+.seccion-contacto.mensaje-contacto {
+    background-color: var(--morado-oscuro);
+    border-color: var(--amarillo);
+    color: var(--crema);
+    text-align: center;
+}
+
+.seccion-contacto.mensaje-contacto h2 {
+    color: var(--amarillo);
+}
+
+.mensaje-contacto p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* --- Formulario de contacto --- */
+.formulario-contacto {
+    background-color: var(--blanco);
+    border-radius: var(--radio-tarjeta);
+    padding: 30px;
+    box-shadow: var(--sombra-suave);
+}
+
+.formulario-contacto form input[type="text"],
+.formulario-contacto form input[type="email"],
+.formulario-contacto form textarea {
+    max-width: 100%;
+}
+
+.formulario-contacto form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.formulario-contacto > p {
+    margin: 25px 0 0;
+    padding-top: 18px;
+    border-top: 2px dashed var(--rosa-suave);
+    font-size: 0.9rem;
+}
+
+/* --- Información adicional (antes <aside>) --- */
+.ayuda-contacto {
+    background-color: var(--blanco);
+    border-left: 8px solid var(--amarillo);
+    border-radius: 18px;
+    padding: 25px 30px;
+    box-shadow: var(--sombra-suave);
+}
+
+.ayuda-contacto h2 {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+}
+
+.ayuda-contacto p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Responsivo de contacto --- */
+@media (max-width: 900px) {
+    .banner-interno {
+        padding: 40px 6%;
+        border-radius: 32px;
+        text-align: center;
+    }
+
+    .banner-interno .contenido-banner p {
+        margin: 0 auto 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .seccion-contacto {
+        padding: 30px 5%;
+        border-radius: 24px;
+    }
+
+    .formulario-contacto {
+        padding: 20px;
+    }
+
+    .banner-contacto::after {
+        width: 180px;
+        height: 180px;
+        right: -60px;
+        bottom: -70px;
+    }
+}
+
+.explorar-productos {
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+/* Asegura que la imagen quede por encima del círculo amarillo decorativo */
+.banner-interno .imagen-banner,
+.banner-interno .imagen-banner img {
+    position: relative;
+    z-index: 2;
+}
+
+/* Mantiene el círculo amarillo detrás del contenido y de la imagen */
+.banner-contacto::after,
+.banner-productos::after {
+    z-index: 1;
+}
+
+/* ==========================================================================
+   15. CENTRADO GENERAL Y CUADROS EN TODAS LAS PÁGINAS (ESTILO CONTACTO)
+   ========================================================================== */
+
+/* Contenedor principal centrado y con márgenes consistentes en todas las páginas */
+main {
+    width: 100%;
+}
+
+main > section:not(.banner-principal),
+main > aside {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Centra textos introductorios y secciones informativas en páginas internas */
+main:not(:has(#inicio)) > section:not(.banner-principal) > h2,
+main:not(:has(#inicio)) > section:not(.banner-principal) > p,
+.seccion-caja > h2,
+.seccion-caja > p,
+.aviso-pagina,
+#nosotros,
+#mapa-sucursales {
+    text-align: center;
+}
+
+main:not(:has(#inicio)) > section:not(.banner-principal) > p,
+.seccion-caja > p,
+.aviso-pagina p,
+#nosotros p,
+#mapa-sucursales p {
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Cuadros tipo "contacto" para secciones clave en páginas internas */
+.seccion-caja,
+.aviso-pagina,
+#nosotros,
+#mapa-sucursales {
+    background-color: var(--rosa-suave);
+    border: 3px solid var(--rosa-mexicano);
+    border-radius: 32px;
+    padding: 40px 5%;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    box-shadow: var(--sombra-suave);
+}
+
+/* Cuadro destacado en morado (similar a .mensaje-contacto en contacto.html) */
+.seccion-destacada,
+#mensaje-final-especialidades,
+#mensaje-final {
+    background-color: var(--morado-oscuro) !important;
+    border: 3px solid var(--amarillo) !important;
+    border-radius: 32px;
+    padding: 40px 5%;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    color: var(--crema);
+    text-align: center;
+    box-shadow: var(--sombra-suave);
+}
+
+.seccion-destacada h2,
+#mensaje-final-especialidades h2,
+#mensaje-final h2 {
+    color: var(--amarillo) !important;
+}
+
+.seccion-destacada p,
+#mensaje-final-especialidades p,
+#mensaje-final p {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--crema);
+}
+
+/* Centra las tarjetas y su contenido interno */
+.tarjeta-sucursal,
+.tarjeta-mision-vision,
+#catalogo article,
+#ofertas article,
+#objetivos article,
+#valores article {
+    text-align: center;
+    align-items: center;
+}
+
+/* Centra formularios y les da recuadro limpio cuando están fuera de .seccion-contacto */
+main form {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+main button[type="submit"] {
+    display: block;
+    margin: 20px auto 0;
+}
+
+@media (max-width: 650px) {
+    .seccion-caja,
+    .aviso-pagina,
+    #nosotros,
+    #mapa-sucursales,
+    .seccion-destacada,
+    #mensaje-final-especialidades,
+    #mensaje-final {
+        padding: 28px 5%;
+        border-radius: 24px;
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+}
+
+/* ==========================================================================
+   16. ESPECIALIDADES: IMÁGENES CENTRADAS
+   ========================================================================== */
+
+/* Centra solo las imágenes de Esquimales, Chocobananas, Elotes y Paletas.
+   El banner (.imagen-banner) queda fuera de esta regla y no cambia. */
+.contenido-especialidad img {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==========================================================================
+   17. TIENDA (catalogo.html): CATÁLOGO, CARRITO, PEDIDO Y SEGUIMIENTO
+   ========================================================================== */
+
+/* --- Botones de la tienda (mismo look que los botones amarillos del sitio) --- */
+.btn-tienda {
+    display: inline-block;
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: var(--radio-pildora);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #d9b800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-tienda:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #d9b800;
+    background-color: var(--blanco);
+}
+
+.btn-tienda:focus-visible {
+    outline: 3px solid var(--morado-oscuro);
+    outline-offset: 3px;
+}
+
+.btn-tienda.btn-secundario {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    box-shadow: 0 6px 0 #4f2a80;
+}
+
+.btn-tienda.btn-secundario:hover {
+    background-color: var(--rosa-mexicano);
+    box-shadow: 0 9px 0 #b9306f;
+}
+
+/* Enlace del carrito en el menú */
+header nav a.enlace-carrito {
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+}
+
+header nav a.enlace-carrito:hover {
+    background-color: var(--rosa-mexicano);
+    color: var(--blanco);
+}
+
+/* --- Catálogo: la cuadrícula ocupa todo el ancho del cuadro --- */
+#catalogo > .catalogo-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.producto-card .btn-tienda {
+    font-size: 0.9rem;
+    padding: 12px 22px;
+    margin-top: 12px;
+}
+
+.producto-precio {
+    display: inline-block;
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 2px 18px;
+    border-radius: var(--radio-pildora);
+    margin: 4px 0 8px;
+}
+
+/* --- Carrito --- */
+#lista-carrito {
+    background-color: var(--blanco);
+    border-radius: var(--radio-tarjeta);
+    padding: 20px 25px;
+    box-shadow: var(--sombra-suave);
+    max-width: 760px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+#lista-carrito > :not(ul):not(ol),
+#lista-carrito li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 2px dashed var(--rosa-suave);
+    text-align: left;
+}
+
+#lista-carrito > :last-child,
+#lista-carrito li:last-child {
+    border-bottom: none;
+}
+
+#lista-carrito img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#lista-carrito button {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    border: none;
+    border-radius: var(--radio-pildora);
+    padding: 6px 14px;
+    font-family: var(--fuente-titulos);
+    cursor: pointer;
+}
+
+#lista-carrito button:hover {
+    background-color: var(--rosa-mexicano);
+}
+
+.carrito-total {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.carrito-total span {
+    color: var(--rosa-mexicano);
+}
+
+.acciones-carrito {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* --- Formularios de la tienda (campos que el resto del sitio no tenía) --- */
+.formulario-contacto form input[type="tel"],
+.formulario-contacto form select {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 18px;
+    border: 2px solid var(--rosa-mexicano);
+    border-radius: 16px;
+    background-color: var(--blanco);
+    font-family: var(--fuente-textos);
+    color: var(--morado-oscuro);
+    outline: none;
+}
+
+form input[type="tel"]:focus,
+form select:focus {
+    border-color: var(--morado-oscuro);
+    box-shadow: 0 0 0 4px rgba(252, 216, 4, 0.4);
+}
+
+/* Datos de entrega: dos columnas; .campo-completo ocupa las dos */
+main form.formulario-compra {
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+}
+
+.formulario-compra .campo-completo {
+    grid-column: 1 / -1;
+}
+
+/* --- Confirmación: solo aparece cuando ya existe un folio --- */
+.confirmacion-compra:has(#folio-generado:empty) {
+    display: none;
+}
+
+.folio-compra {
+    display: inline-block;
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 8px 32px;
+    border-radius: var(--radio-pildora);
+    margin: 5px 0 20px;
+}
+
+#resumen-confirmacion:not(:empty) {
+    max-width: 640px;
+    margin: 0 auto 25px;
+    padding: 15px 20px;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.12);
+    text-align: left;
+}
+
+/* --- Seguimiento --- */
+#resultado-seguimiento:not(:empty) {
+    max-width: 640px;
+    margin: 25px auto 0;
+    padding: 20px 25px;
+    background-color: var(--blanco);
+    border-left: 8px solid var(--amarillo);
+    border-radius: 18px;
+    box-shadow: var(--sombra-suave);
+    text-align: left;
+}
+
+@media (max-width: 650px) {
+    main form.formulario-compra {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   CARRUSEL DE MISIÓN Y VISIÓN
+   ========================================================================== */
+.carrusel-mision-vision {
+    max-width: 760px;
+    margin: 40px auto;
+}
+
+.carrusel-ventana {
+    overflow: hidden;
+    border-radius: var(--radio-tarjeta);
+}
+
+.carrusel-track {
+    display: flex;
+    transition: transform 0.45s ease;
+    will-change: transform;
+}
+
+.carrusel-slide {
+    min-width: 100%;
+    text-align: center;
+}
+
+.carrusel-slide img {
+    max-width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 0 auto 18px;
+}
+
+.carrusel-slide p {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.carrusel-controles {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-carrusel-mv {
+    background-color: var(--amarillo);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-titulos);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 12px 26px;
+    border: none;
+    border-radius: var(--radio-pildora);
+    box-shadow: 0 6px 0 #d9b800;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-carrusel-mv:hover {
+    background-color: var(--blanco);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   15. TIENDA EN LÍNEA: CATÁLOGO Y CARRITO
+   ========================================================= */
+
+.tienda-contenedor {
+    width: min(1200px, 92%);
+    margin: 40px auto;
+}
+
+.tienda-introduccion {
+    text-align: center;
+    padding: 35px 20px;
+    background: var(--rosa-suave);
+    border-radius: var(--radio-tarjeta);
+    margin-bottom: 35px;
+}
+
+.tienda-introduccion p {
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 30px 0 55px;
+}
+
+.producto-card {
+    background: var(--blanco);
+    border-radius: var(--radio-tarjeta);
+    padding: 18px;
+    box-shadow: var(--sombra-suave);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 18px;
+}
+
+.producto-card h3 {
+    margin-bottom: 10px;
+}
+
+.producto-card p {
+    margin-bottom: 12px;
+}
+
+.producto-precio {
+    color: var(--rosa-mexicano);
+    font-family: var(--fuente-titulos);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-top: auto;
+}
+
+.btn-tienda {
+    display: inline-block;
+    background: var(--rosa-mexicano);
+    color: var(--blanco);
+    border: none;
+    border-radius: var(--radio-pildora);
+    padding: 12px 25px;
+    margin: 15px 0 5px;
+    font-family: var(--fuente-titulos);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.btn-tienda:hover {
+    background: var(--morado-oscuro);
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background: var(--amarillo);
+    color: var(--morado-oscuro);
+}
+
+.seccion-tienda {
+    background: var(--blanco);
+    border-radius: var(--radio-tarjeta);
+    padding: 30px;
+    margin: 35px 0;
+    box-shadow: var(--sombra-suave);
+}
+
+.seccion-tienda h2 {
+    margin-bottom: 20px;
+}
+
+.carrito-fila {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rosa-suave);
+}
+
+.carrito-fila input {
+    width: 65px;
+    padding: 8px;
+    border: 1px solid var(--rosa-suave);
+    border-radius: 10px;
+}
+
+.btn-eliminar {
+    background: transparent;
+    color: var(--rosa-mexicano);
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.carrito-total {
+    text-align: right;
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    margin: 25px 0;
+}
+
+.formulario-compra {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.formulario-compra .campo-completo {
+    grid-column: 1 / -1;
+}
+
+.formulario-compra label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.formulario-compra input,
+.formulario-compra textarea,
+.formulario-compra select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--rosa-suave);
+    border-radius: 12px;
+    background: var(--crema);
+    color: var(--morado-oscuro);
+    font-family: var(--fuente-textos);
+}
+
+.formulario-compra input:focus,
+.formulario-compra textarea:focus,
+.formulario-compra select:focus {
+    outline: 2px solid var(--rosa-mexicano);
+}
+
+section.confirmacion-compra {
+    display: none;
+    background: var(--rosa-suave);
+    border-radius: var(--radio-tarjeta);
+    padding: 30px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+section.confirmacion-compra.activa {
+    display: block;
+}
+
+.folio-compra {
+    color: var(--rosa-mexicano);
+    font-family: var(--fuente-titulos);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 15px;
+}
+
+.seguimiento-estados {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.estado-pedido {
+    background: var(--rosa-suave);
+    padding: 18px 10px;
+    border-radius: 15px;
+    text-align: center;
+    opacity: .55;
+}
+
+.estado-pedido.completado {
+    opacity: 1;
+    background: var(--amarillo);
+    font-weight: 700;
+}
+
+#resultado-seguimiento {
+    margin-top: 20px;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .catalogo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .catalogo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-compra {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-compra .campo-completo {
+        grid-column: auto;
+    }
+
+    .carrito-fila {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .seguimiento-estados {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seccion-tienda {
+        padding: 20px 15px;
+    }
+}
+```[cite: 16]

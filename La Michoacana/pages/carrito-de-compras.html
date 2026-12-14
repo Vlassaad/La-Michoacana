@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compra tus productos favoritos de La Michoacana.">
+   	<title>Carrito de Compras | La Michoacana</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+    <a href="#contenido">Saltar al contenido principal</a>
+
+    <!-- =================================
+         ENCABEZADO Y NAVEGACIÓN
+    ================================== -->
+
+    <header>
+
+        <!-- Logotipo -->
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/logo.png" alt="Logotipo de La Michoacana">
+            </a>
+        </div>
+
+        <!-- Buscador -->
+        <div class="buscador">
+            <form action="productos.html" method="get" role="search">
+                <label for="buscar" class="visually-hidden">Buscar productos</label>
+                <input
+                    type="search"
+                    id="buscar"
+                    name="search"
+                    placeholder="Buscar productos..."
+                    required
+                >
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav aria-label="Menú principal">
+            <ul>
+                <li>
+                    <a href="productos.html">Productos</a>
+                    <ul>
+                        <li><a href="productos.html">Paletas</a></li>
+                        <li><a href="productos.html">Helados</a></li>
+                        <li><a href="productos.html">Nieves</a></li>
+                    </ul>
+                </li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="sucursales.html">Sucursales</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li>
+                    <a href="#carrito" class="enlace-carrito">
+                        Carrito (<span id="contador-carrito">0</span>)
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- =================================
+         CONTENIDO PRINCIPAL
+    ================================== -->
+
+    <main id="contenido">
+
+        <!-- PRESENTACIÓN PRINCIPAL -->
+        <section
+            class="banner-interno banner-tienda banner-principal banner-contacto"
+            aria-labelledby="titulo-principal"
+        >
+
+            <div class="contenido-banner">
+
+                <h1 id="titulo-principal">¡Elige tu antojo favorito!</h1>
+
+                <p>
+                    Explora nuestro catálogo y disfruta de los sabores
+                    de La Michoacana. Agrega tus productos favoritos
+                    al carrito y prepara tu pedido.
+                </p>
+
+                <a href="#catalogo" class="explorar-productos">Ver catálogo</a>
+
+            </div>
+
+            <div class="imagen-banner">
+                <img
+                    src="../img/productos.jpeg"
+                    alt="Productos de La Michoacana: paletas, helados y bebidas"
+                >
+            </div>
+
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section
+            id="catalogo"
+            class="seccion-caja"
+            aria-labelledby="titulo-catalogo"
+        >
+
+            <h2 id="titulo-catalogo">Nuestro catálogo</h2>
+
+            <p>
+                Encuentra una variedad de paletas, helados,
+                bebidas y especialidades para disfrutar.
+            </p>
+
+            <div class="catalogo-grid">
+
+                <article class="producto-card">
+                    <img
+                        src="../img/paletas-de-agua.jpg"
+                        alt="Paletas de agua"
+                        loading="lazy"
+                    >
+
+                    <h3>Paleta de agua</h3>
+                    <p>Sabores frutales como fresa, limón, mango y tamarindo.</p>
+                    <span class="producto-precio">$20.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p1')"
+                        aria-label="Agregar al carrito: Paleta de agua"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="../img/paletas-de-crema.jpg"
+                        alt="Paleta de crema"
+                        loading="lazy"
+                    >
+
+                    <h3>Paleta de crema</h3>
+                    <p>Textura cremosa con sabores de vainilla, fresa y chocolate.</p>
+                    <span class="producto-precio">$25.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p2')"
+                        aria-label="Agregar al carrito: Paleta de crema"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="../img/helados-vaso.png"
+                        alt="Conos de helado"
+                        loading="lazy"
+                    >
+
+                    <h3>Helado</h3>
+                    <p>Helado cremoso servido en vaso o cono.</p>
+                    <span class="producto-precio">$45.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p3')"
+                        aria-label="Agregar al carrito: Helado"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="../img/aguas-frescas.png"
+                        alt="Agua fresca"
+                        loading="lazy"
+                    >
+
+                    <h3>Agua fresca</h3>
+                    <p>Bebidas de horchata, jamaica, limón y tamarindo.</p>
+                    <span class="producto-precio">$30.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p4')"
+                        aria-label="Agregar al carrito: Agua fresca"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="../img/fruta-preparada.png"
+                        alt="Fruta preparada"
+                        loading="lazy"
+                    >
+
+                    <h3>Fruta preparada</h3>
+                    <p>Fruta fresca acompañada de crema y otros ingredientes.</p>
+                    <span class="producto-precio">$55.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p5')"
+                        aria-label="Agregar al carrito: Fruta preparada"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=800&q=80"
+                        alt="Mangonada"
+                        loading="lazy"
+                    >
+
+                    <h3>Mangonada</h3>
+                    <p>Mango con chile y chamoy.</p>
+                    <span class="producto-precio">$50.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p6')"
+                        aria-label="Agregar al carrito: Mangonada"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="../img/esquimales.jpe"
+                        alt="Esquimal"
+                        loading="lazy"
+                    >
+
+                    <h3>Esquimal</h3>
+                    <p>Paleta cubierta de chocolate y complementos.</p>
+                    <span class="producto-precio">$35.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p7')"
+                        aria-label="Agregar al carrito: Esquimal"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="../img/chocobananas.jpg"
+                        alt="Chocobanana"
+                        loading="lazy"
+                    >
+
+                    <h3>Chocobanana</h3>
+                    <p>Plátano cubierto de chocolate y decoración.</p>
+                    <span class="producto-precio">$30.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p8')"
+                        aria-label="Agregar al carrito: Chocobanana"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+                <article class="producto-card">
+                    <img
+                        src="../img/elotes%20preparados.jpe"
+                        alt="Elote preparado"
+                        loading="lazy"
+                    >
+
+                    <h3>Elote preparado</h3>
+                    <p>Elote con mayonesa, queso, limón y chile.</p>
+                    <span class="producto-precio">$40.00</span>
+
+                    <button
+                        type="button"
+                        class="btn-tienda"
+                        onclick="agregarProducto('p9')"
+                        aria-label="Agregar al carrito: Elote preparado"
+                    >
+                        Agregar al carrito
+                    </button>
+                </article>
+
+            </div>
+
+            <p>
+                <small>
+                    Precios e imágenes ilustrativos para el proyecto académico.
+                </small>
+            </p>
+
+        </section>
+
+        <!-- CARRITO -->
+        <section
+            id="carrito"
+            class="seccion-caja"
+            aria-labelledby="titulo-carrito"
+        >
+
+            <h2 id="titulo-carrito">Tu carrito de compras</h2>
+
+            <p>Revisa los productos que has seleccionado.</p>
+
+            <div id="lista-carrito" aria-live="polite">Tu carrito está vacío.</div>
+
+            <div class="carrito-total">
+                Total: <span id="total-carrito">$0.00</span>
+            </div>
+
+            <div class="acciones-carrito">
+
+                <button
+                    type="button"
+                    class="btn-tienda btn-secundario"
+                    onclick="vaciarCarrito()"
+                >
+                    Vaciar carrito
+                </button>
+
+                <a href="#direccion" class="btn-tienda">
+                    Continuar con mi compra
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DATOS DE ENTREGA -->
+        <section
+            id="direccion"
+            class="seccion-caja"
+            aria-labelledby="titulo-direccion"
+        >
+
+            <h2 id="titulo-direccion">Datos de entrega</h2>
+
+            <p>Introduce los datos necesarios para registrar tu pedido.</p>
+
+            <div class="formulario-contacto">
+
+                <form id="formulario-compra" class="formulario-compra">
+
+                    <div>
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" autocomplete="name" required>
+                    </div>
+
+                    <div>
+                        <label for="telefono">Teléfono</label>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            autocomplete="tel"
+                            pattern="[0-9+ ]{10,16}"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-completo">
+                        <label for="calle">Calle y número</label>
+                        <input type="text" id="calle" autocomplete="address-line1" required>
+                    </div>
+
+                    <div>
+                        <label for="colonia">Colonia</label>
+                        <input type="text" id="colonia" required>
+                    </div>
+
+                    <div>
+                        <label for="codigo-postal">Código postal</label>
+                        <input
+                            type="text"
+                            id="codigo-postal"
+                            autocomplete="postal-code"
+                            inputmode="numeric"
+                            pattern="[0-9]{5}"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-completo">
+                        <label for="referencias">Referencias adicionales</label>
+                        <textarea id="referencias" rows="3"></textarea>
+                    </div>
+
+                    <div class="campo-completo">
+                        <label for="entrega">Método de entrega</label>
+                        <select id="entrega" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Entrega a domicilio">Entrega a domicilio</option>
+                            <option value="Recoger en sucursal">Recoger en sucursal</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-completo">
+                        <label for="pago">Método de pago demostrativo</label>
+                        <select id="pago" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Pago al recibir">Pago al recibir</option>
+                            <option value="Pago en sucursal">Pago en sucursal</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-completo">
+                        <button type="submit" class="btn-tienda">
+                            Confirmar pedido
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+       <!-- CONFIRMACIÓN -->
+<section
+    id="confirmacion"
+    class="seccion-caja seccion-destacada confirmacion-compra"
+    aria-labelledby="titulo-confirmacion"
+>
+    <h2 id="titulo-confirmacion">¡Tu pedido ha sido registrado!</h2>
+
+    <p>Gracias por elegir La Michoacana.</p>
+
+    <p>Tu folio de compra es:</p>
+
+    <div class="folio-compra" id="folio-generado" aria-live="polite"></div>
+
+    <div id="resumen-confirmacion" aria-live="polite"></div>
+
+    <div class="acciones-carrito">
+        <a
+            id="btn-whatsapp-pedido"
+            href="https://wa.me/529213075267"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tienda"
+        >
+            Enviar pedido por WhatsApp
+        </a>
+
+        <a href="#seguimiento" class="btn-tienda btn-secundario">
+            Consultar seguimiento
+        </a>
+    </div>
+</section>
+        <!-- SEGUIMIENTO -->
+        <section
+            id="seguimiento"
+            class="seccion-caja"
+            aria-labelledby="titulo-seguimiento"
+        >
+
+            <h2 id="titulo-seguimiento">Seguimiento de tu pedido</h2>
+
+            <p>Introduce el folio que recibiste al confirmar tu compra.</p>
+
+            <div class="formulario-contacto">
+
+                <form id="formulario-seguimiento">
+
+                    <div>
+                        <label for="folio-consulta">Folio de compra</label>
+                        <input
+                            type="text"
+                            id="folio-consulta"
+                            placeholder="Ejemplo: LM-123456"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-tienda">
+                        Consultar pedido
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div id="resultado-seguimiento" aria-live="polite"></div>
+
+        </section>
+
+    </main>
+
+    <!-- =================================
+         PIE DE PÁGINA
+    ================================== -->
+
+    <footer>
+ 
+        <!-- Enlaces del sitio -->
+<div class="enlaces-footer">
+ 
+            <h3>Explora</h3>
+ 
+            <ul>
+<li><a href="../index.html">Inicio</a></li>
+<li><a href="productos.html">Nuestros productos</a></li>
+<li><a href="promociones.html">Promociones</a></li>
+<li><a href="especialidades.html">Nuestros sabores</a></li>
+<li><a href="nosotros.html">Sobre nosotros</a></li>
+<li><a href="contacto.html">Contáctanos</a></li>
+</ul>
+ 
+        </div>
+ 
+ 
+        <!-- Información de contacto -->
+<div class="informacion-contacto">
+ 
+            <h3>Contáctanos</h3>
+ 
+            <address>
+ 
+                <p>
+                    Visítanos:
+<a href="sucursales.html">
+                        Consulta nuestras sucursales
+</a>
+</p>
+ 
+                <p>
+                    Teléfono:
+<a href="tel:+520000000000">
+                        Número de contacto
+</a>
+</p>
+ 
+                <p>
+                    Correo:
+<a href="mailto:contacto@lamichoacana.com">
+                        Correo de contacto
+</a>
+</p>
+ 
+            </address>
+	
+               </div>
+ 
+ 
+        <!-- Redes sociales -->
+ 
+        <div class="redes-sociales">
+ 
+            <h3>Síguenos en redes sociales</h3>
+ 
+            <a href="#" target="_blank">Facebook</a>
+ 
+            <a href="#" target="_blank">Instagram</a>
+ 
+            <a href="#" target="_blank">TikTok</a>
+ 
+        </div>
+ 
+ 
+        <!-- Derechos reservados -->
+<div class="derechos">
+ 
+            <p>
+&copy; 2026 La Michoacana.
+                Todos los derechos reservados.
+</p>
+ 
+        </div>
+ 
+    </footer>
+
+    <!-- CONEXIÓN CON JAVASCRIPT -->
+    <script src="../js/app.js" defer></script>
+
+</body>
+</html>
